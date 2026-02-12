@@ -1,0 +1,83 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 60;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		F0A1B0011 :: ContentView.swift in Sources = {isa = PBXBuildFile; fileRef = F0A1B000 /* ContentView.swift */; };
+		F0A1B0032 :: WatchApp.swift in Sources = {isa = PBXBuildFile; fileRef = F0A1B002 /* WatchApp.swift */; };
+		F0A1B012 /* shared.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F0A1B011 /* shared.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		F0A1B000 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iosWatchApp/ContentView.swift; };
+		F0A1B002 /* WatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iosWatchApp/WatchApp.swift; };
+		F0A1B010 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = iosWatchApp/Info.plist; };
+		F0A1B011 /* shared.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = Frameworks/shared.framework; sourceTree = SOURCE_ROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		F0A1B100 /* iosWatchApp */ = {isa = PBXGroup; children = (
+			F0A1B000 /* ContentView.swift */,
+			F0A1B002 /* WatchApp.swift */,
+			F0A1B010 /* Info.plist */,
+			F0A1B011 /* shared.framework */,
+		); path = iosWatchApp; sourceTree = SOURCE_ROOT; };
+		F0A1B200 /* Project */ = {isa = PBXGroup; children = (
+			F0A1B100 /* iosWatchApp */,
+		); sourceTree = SOURCE_ROOT; };
+/* End PBXGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		F0A1B302 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; files = (
+			F0A1B012 /* shared.framework in Frameworks */,
+		); };
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXNativeTarget section */
+		F0A1B300 /* MyKMPWatchApp */ = {isa = PBXNativeTarget; buildConfigurationList = F0A1B500 /* Build configuration list */; buildPhases = (
+			F0A1B301 /* Sources */,
+			F0A1B302 /* Frameworks */,
+		); buildRules = ( ); dependencies = ( ); name = MyKMPWatchApp; productName = MyKMPWatchApp; productType = "com.apple.product-type.application"; };
+/* End PBXNativeTarget section */
+
+/* Begin XCBuildConfiguration section */
+		F0A1B501 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {
+			INFOPLIST_FILE = iosWatchApp/Info.plist;
+			PRODUCT_BUNDLE_IDENTIFIER = com.maximeesprit.mykmpapp.watch;
+			PRODUCT_NAME = MyKMPWatchApp;
+			SWIFT_VERSION = 5.0;
+			FRAMEWORK_SEARCH_PATHS = (
+				"$(SRCROOT)/iosWatchApp/Frameworks",
+			);
+		}; name = Debug; };
+		F0A1B502 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {
+			INFOPLIST_FILE = iosWatchApp/Info.plist;
+			PRODUCT_BUNDLE_IDENTIFIER = com.maximeesprit.mykmpapp.watch;
+			PRODUCT_NAME = MyKMPWatchApp;
+			SWIFT_VERSION = 5.0;
+			FRAMEWORK_SEARCH_PATHS = (
+				"$(SRCROOT)/iosWatchApp/Frameworks",
+			);
+		}; name = Release; };
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		F0A1B500 /* Build configuration list */ = {isa = XCConfigurationList; buildConfigurations = (
+			F0A1B501 /* Debug */,
+			F0A1B502 /* Release */,
+		); defaultConfigurationIsVisible = 0; defaultConfigurationName = Debug; };
+/* End XCConfigurationList section */
+
+/* Begin PBXProject section */
+		F0A1B400 /* Project object */ = {isa = PBXProject; attributes = { }; buildConfigurationList = F0A1B500 /* Build configuration list */; compatibilityVersion = "Xcode 15.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = ( en ); mainGroup = F0A1B200 /* Project */; targets = (
+			F0A1B300 /* MyKMPWatchApp */,
+		); };
+/* End PBXProject section */
+
+	};
+	rootObject = F0A1B400 /* Project object */;
+}
+
