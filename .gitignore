@@ -1,10 +1,39 @@
+# --- Android ---
 *.iml
 .gradle
-.idea
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
 .DS_Store
-build
-captures
+/build
+/captures
 .externalNativeBuild
 .cxx
-local.properties
+*.apk
+*.aar
+
+# --- Kotlin Multiplatform & Gradle ---
+# Ignore le dossier build dans tous les sous-modules (androidApp, shared, iosApp, etc.)
+**/build/
+.kotlin/
+
+# --- iOS / Xcode (CRUCIAL pour KMP) ---
+*.mode1v3
+*.mode2v3
+*.pbxuser
+*.perspectivev3
 xcuserdata
+*.xccheckout
+*.moved-aside
+DerivedData
+*.hmap
+*.ipa
+*.xcuserstate
+
+# CocoaPods (si utilisé)
+Pods/
+feature.xml
