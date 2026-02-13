@@ -57,7 +57,7 @@ Parcourir la plus grande distance possible.
 Actions possibles :
 
 * Tap → Jump
-* Double Tap → Jump (alternative input)
+* Double Tap → Slide
 * Swipe Up → Jump
 * Swipe Down → Slide
 
@@ -67,6 +67,11 @@ Tous les inputs mappent vers :
 * Slide
 
 Aucune mécanique supplémentaire au lancement (simplicité volontaire).
+
+Fenêtres d’input cibles (tuning initial) :
+
+* Jump: 180 ms
+* Slide: 200 ms
 
 ---
 
@@ -373,3 +378,101 @@ Pas de :
 ❌ Cosmetics
 
 ---
+
+# 1️⃣3️⃣ Mise en production (paramètres, écrans, persistance, tuning)
+
+## Paramètres chiffrés V1
+
+### Runner
+
+* Vitesse initiale: 6 u/s
+* Scaling vitesse: +0.015 u/s par mètre
+* Spawn rate obstacles: 0.8 → 1.6 par 10s (linéaire sur 300m)
+* gapMin: 2.5 u, gapMax: 6.0 u
+* platformProbability: 0.35
+* lowTunnelProbability: 0.25
+* Fenêtre d’input Jump: 180 ms, Slide: 200 ms
+
+### Idle
+
+* Gain base tap: +1 énergie par tap
+* Long tap: multiplicateur x2 pendant 5s, cooldown 10s
+* Combo rapide: 5 taps en 2s → bonus +5 énergie
+* Fenêtre combo: 2s, stack max bonus long tap: x4
+
+### Économie
+
+* runCost = 20 + level * 5
+* Score multiplier de base: 1.0, +0.1 par upgrade runner
+* Upgrades idle: coût palier 50, 150, 350, 800, 1500 énergie
+* Upgrades runner: coût palier 100, 300, 700, 1500, 3000 énergie
+
+### Objectifs temps
+
+* Idle: 15–20s
+* Run: 30–90s
+* Premier upgrade < 5 minutes
+
+## États et écrans UI (navigation minimale)
+
+### Écran principal (Run non démarré, personnage "idle")
+
+* Menu inline:
+  * Démarrer: lance un run
+  * Records: affiche top 5 local
+  * Settings: page simple
+    * Reset: supprime records et progression
+    * Générique: mention légale / version
+
+### Écran fin de run
+
+* Affiche: score, distance, gains énergie
+* Actions: Courir à nouveau, Idle pour gagner de l’énergie
+
+### Écran Idle
+
+* Interaction tap/long tap/combo
+* Bouton "Exit": retour au menu principal (même écran qu’au démarrage)
+
+## Persistance
+
+* Stockage local uniquement (téléphone/montre)
+* Données: top 5 scores, progression, énergie, upgrades
+* Sérialisation commune KMP: JSON simple
+* Emplacement: via module shared (Key-Value par plateforme)
+* Perte des données: désinstallation ou Reset dans Settings
+* Migration: version de schéma (schemaVersion) en JSON, fallback to reset si version incompatible
+
+## Inputs par plateforme (WearOS / watchOS)
+
+* Tap → Jump
+* Double Tap → Slide
+* Swipe Up → Jump
+* Swipe Down → Slide
+
+Contraintes: gestes rapides, latence cible < 100 ms, surfaces tactiles petites.
+
+Sessions cibles: Idle 15–20s, Run 30–90s.
+
+Feedback (optionnel): vibration courte sur gain/combo et début/fin bonus long tap.
+
+## Télémetrie et métriques
+
+* Pas de collecte in‑app
+* Cohérence des métriques/visuels dans les fiches stores Apple/Google (captures, textes, catégories)
+
+## Seed et déterminisme
+
+* Option seed: seed = null par défaut
+* Mode leaderboard futur: seed serveur imposé par run; validation distance/score via seed reproductible
+* RNG commun en commonMain, injectable pour tests
+
+## Cibles de tuning initiales
+
+* Taux de réussite des premiers obstacles: > 70% sur 30–60 premières secondes
+* Courbe de difficulté: croissance linéaire light puis légèrement exponentielle après 60s
+* Gain d’énergie en idle: progression visible toutes 5–10s
+* Score: augmentation continue et lisible, palier visuel toutes ~10s
+
+---
+
